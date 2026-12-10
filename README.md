@@ -63,7 +63,7 @@
 
 ## What We're Building
 
-A humanoid robot designed from the ground up to fit within real human dimensions and proportions. 
+A research project. We are building humanoid mechanics inside real human proportions, starting with the lower body. It is not a commercial product.
 
 We design inside real human dimensions instead of a larger envelope. That constraint forces design decisions (motor placement, transmission routing, thermal budget) that a larger robot could avoid. The goal is a robot that fits human environments and works at human scale, using tendon-driven actuation, custom motor placement and tight mechanical integration.
 
@@ -71,17 +71,17 @@ We design inside real human dimensions instead of a larger envelope. That constr
 
 ### What This Repository Contains
 
-The software follows an open-core boundary: this repository carries the **replication core** — firmware, protocols, base host operation, hardware documentation, and results. Advanced lab tooling (calibration campaigns, learning-control experiments, gait tooling) is developed in a private suite and opens progressively as milestones mature. Results, Joint Design Logs and technical notes continue to be published. We publish what fails alongside what works; simulation results are labeled as simulation results.
+The software follows an open-core boundary: this repository carries the **replication core** — firmware, protocols, base host operation, hardware documentation, and results. Advanced lab tooling (calibration campaigns, learning-control experiments, gait tooling) is developed in a private suite and opens progressively as milestones mature. Results, Joint Design Logs and technical notes continue to be published. We publish what fails alongside what works; simulation results are labeled as simulation results. A complete leg, the hip or the knee as we built them, and walking cannot be reproduced from the public files today.
 
 ### Latest Updates
 - 2026-11-09: **Joint Design Log #003 (Hip)**: the three-axis hip on the bench, hanging free. One cycle of our simulated walk replayed at half speed on all three axes (about 0.25° rms on flexion, 0.1° on the roll), then a synthetic gait-like cycle at full speed on the two tendon axes with the roll held still (about 0.6° rms on flexion, 0.15° on abduction); the joint was stopped twice that day without our asking. [YouTube](https://youtu.be/a9sh70xy4z0) · [X post](https://x.com/AliaHumanoid/status/2119707647737819585) · [details](PUBLIC_UPDATES.md) · [entry](https://aliahumanoid.com/updates/2026/11/joint-design-log-003-hip/)
 - 2026-09: **Hip roll motor integrated**: the two tendon-driven DOFs and the direct-drive roll run together on one joint controller; first runs, no numbers published. Results from later runs: Joint Design Log #003 (2026-11-09)
 - 2026-08-27: **Hip on the bench: first runs at full speed.** The 2-DOF tendon-driven hip tracks a gait-like reference (flexion and abduction sines in quadrature, 1.1 s cycle), free swing with no external load, with one learned feed-forward correction from a previous run (uncorrected at the same speed: 6.0° / 2.0° rms): 27 cycles, 2.95° / 1.37° rms, repeatable run to run — [X post](https://x.com/AliaHumanoid/status/2092992852150108425) (the post calls it the simulation policy's walking trajectory; the reference was a synthetic gait-like cycle)
 - 2026-08: Direct-drive hip roll validated on a separate single-motor bench, free shaft (reference persistence, sweeps; a segment of the simulated walking trajectory tracked on hardware at about 0.3° rms with the motor's internal position loop, after timing and learned corrections)
-- 2026-07: **Development drop** — control-loop rate hardening (bench-validated to 625 Hz on the ankle), joint-map capture improvements, saved-offset warm-boot fast path, MOTION GUARD V2 (gait-aware safety guards; ships disabled, bench validation pending), host impedance-stream `tau_ff` channel (on tendon joints it changes tendon tension, not joint torque; see the [SET_IMPEDANCE guide](software/docs/SET_IMPEDANCE_OPERATIONAL_GUIDE.md)) — [details](PUBLIC_UPDATES.md)
+- 2026-07: **Development drop** — control-loop rate hardening (bench-validated to 625 Hz on the ankle), joint-map capture improvements, saved-offset warm-boot fast path, MOTION GUARD V2 (gait-aware safety guards; ships in LEGACY mode, the current guard behavior; SHADOW/ACTIVE pending bench validation), host impedance-stream `tau_ff` channel (on tendon joints it changes tendon tension, not joint torque; see the [SET_IMPEDANCE guide](software/docs/SET_IMPEDANCE_OPERATIONAL_GUIDE.md)) — [details](PUBLIC_UPDATES.md)
 - 2026-07-18: **Technical note published:** [Deterministic boot-time offset reconstruction for tendon-driven joints](https://aliahumanoid.com/notes/deterministic-boot-offset-reconstruction.html) — method published as prior art
 - 2026-07: **License change:** software is GPLv3 from this release (prior MIT snapshots remain MIT); protocol specs stay MIT; hardware licensing unchanged — [rationale](PUBLIC_UPDATES.md)
-- 2026-06-04: **Walking gait in simulation**: 12-DOF legs, a policy trained by motion tracking on one reference gait, exported as one ONNX policy and checked locally. Simulation, not hardware. [X thread](https://x.com/AliaHumanoid/status/2062545958991265831) · [details](PUBLIC_UPDATES.md)
+- 2026-06-04: **Walking gait in simulation**: 12-DOF legs, a policy trained by motion tracking on one reference gait, exported as one ONNX policy and checked locally. Simulation, not hardware. [X thread](https://x.com/AliaHumanoid/status/2062545958991265831) · [entry](https://aliahumanoid.com/updates/2026/06/walking-gait-12-dof-legs/)
 - 2026-06: Per-joint power board (`rev_d_power`) validated on the bench: power rails, hot-swap switching, health telemetry, and closed-loop control of one motor at low current (0.08° steady-state error after a 5° step); high-current limits not yet exercised ([report](hardware/electronics/joint_controller_board/rev_d_power/BENCH_VALIDATION_REPORT.md) · [known issues](hardware/electronics/joint_controller_board/rev_d_power/README.md))
 - 2026-04: Hip hybrid firmware path implemented (3 DOF / 5 motors)
 - 2026-01-26: Joint Design Log #002 (Knee) published — [YouTube](https://youtu.be/4jU5Na2z-s8) · [X thread](https://x.com/AliaHumanoid/status/2015812906101657848)
@@ -94,7 +94,7 @@ The software follows an open-core boundary: this repository carries the **replic
   Plantarflexion/dorsiflexion and inversion/eversion; design range −50° to +25° and ±25°
 
 - 🦵 **1-DOF Knee Joint**
-  Full flexion/extension (0° to 100°) with antagonistic tendon pair
+  Flexion/extension, 0° to 100°, with an antagonistic tendon pair
 
 - 🦴 **3-DOF Hip Joint (Hybrid)**
   Flexion/extension + abduction/adduction (tendon-driven) + axial roll (direct-drive), 5 motors
@@ -153,7 +153,11 @@ These bench runs used firmware and host tooling that are not in a public release
 - Joint encoders zeroed at the CAD mechanical stops, persistent across power cycles
 - Gait-like reference (flexion and abduction sines in quadrature, 1.1 s cycle) tracked on the physical hip (2 tendon-driven DOFs) at full speed, free swing with no external load, with one learned feed-forward correction from a previous run (uncorrected at the same speed: 6.0° / 2.0° rms): 27 cycles, 2.95° / 1.37° rms, repeatable run to run — [X post](https://x.com/AliaHumanoid/status/2092992852150108425) (the post calls it the simulation policy's walking trajectory; the reference was a synthetic gait-like cycle)
 - Direct-drive axial roll validated on a separate single-motor bench, free shaft (`HIP_ROLL_BENCH_*` profiles): reference persistence across power cycles, sweeps, a segment of the simulated walking trajectory tracked on hardware at about 0.3° rms with the motor's internal position loop, after timing and learned corrections
-- All three axes on one controller, hanging free (31 October 2026): see Joint Design Log #003 under Latest Updates, with its numbers and limits
+- All three axes on one controller, hanging free (31 October 2026): see [Joint Design Log #003](https://aliahumanoid.com/updates/2026/11/joint-design-log-003-hip/), with its numbers and limits
+
+### ◐ Full Right Leg — On the Bench
+
+- Hip, knee and ankle mounted together on a gantry; bench tests in progress, no results published yet
 
 ### 🛠️ Implemented In Firmware, Pending Bench Validation
 
@@ -177,7 +181,8 @@ These bench runs used firmware and host tooling that are not in a public release
 Jetson host (Python)          RP2350 joint controller (C++)          Motors
 SET_IMPEDANCE @50Hz  --CAN-->  core0: encoders (MT6835, SPI)   --CAN--> antagonistic
 per-DOF gains/tau_ff           core1: cascade PID + safety              tendon pairs
-                               (bench-validated to 625 Hz)              (+ direct-drive hip roll)
+                               (default 250 Hz;                         (+ direct-drive hip roll)
+                                625 Hz bench-validated on the ankle)
 ```
 
 - [CAN system architecture](software/docs/CAN_SYSTEM_ARCHITECTURE.md) — protocol, IDs, freeze policy
@@ -220,11 +225,11 @@ See our [licensing roadmap](hardware/LICENSE.md) for details on what is released
 
 - 📺 **[YouTube Channel](https://www.youtube.com/@aliahumanoid)** — Design logs, demos, technical breakdowns
 - 🐦 **[X/Twitter (@AliaHumanoid)](https://x.com/AliaHumanoid)** — Project updates, iteration logs
-- 🌐 **[Website](https://aliahumanoid.com)** — [Status](https://aliahumanoid.com/status/), dated updates and technical notes
+- 🌐 **[Website](https://aliahumanoid.com)** — [Status](https://aliahumanoid.com/status/) · [Updates](https://aliahumanoid.com/updates/)
 - 📝 **[Public Updates](PUBLIC_UPDATES.md)** — Public milestone log and release notes
-- 📖 **[Documentation](software/README.md)** — Software architecture, protocols, build guides
+- 📖 **[Documentation](software/README.md)** — Software architecture, protocols
 - 📐 **[Technical Specs](docs/specs/README.md)** — Joint specifications, motor specs, tendon specs
-- 🗒️ **[Technical Notes](https://aliahumanoid.com/notes/deterministic-boot-offset-reconstruction.html)** — Method writeups published as prior art
+- 🗒️ **[Technical Notes](https://aliahumanoid.com/notes/)** — Method writeups published as prior art
 
 **Evaluating this project? Start here:** (1) watch a Joint Design Log, the newest is [#003, the hip](https://youtu.be/a9sh70xy4z0); (2) read the [boot-reconstruction technical note](https://aliahumanoid.com/notes/deterministic-boot-offset-reconstruction.html) (the method is published; its implementation is not part of this repository); (3) read the firmware control loop (`software/firmware/joint_controller/src/JointController_ControlLoop.cpp`). Issues with findings are welcome.
 
