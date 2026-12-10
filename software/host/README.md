@@ -72,12 +72,12 @@ Open the repository root or `software/host/`, select the local `.venv` interpret
 
 Build firmware from the same Makefile:
 ```bash
-make run MODE=firmware-controller ENV=pico2
+make run MODE=firmware-controller ENV=pico2_debug_rev_d
 ```
 
 If PlatformIO is not in PATH, specify venv:
 ```bash
-PIO=host/.venv/bin/pio make run MODE=firmware-controller ENV=pico2
+PIO=host/.venv/bin/pio make run MODE=firmware-controller ENV=pico2_debug_rev_d
 ```
 
 ### Flash & Monitor via VS Code

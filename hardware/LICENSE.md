@@ -10,7 +10,7 @@
 
 ## License Summary
 
-The mechanical design files in this `hardware/` directory (STL meshes, documentation, BOM) are licensed under:
+The mechanical design files in this `hardware/` directory (STL meshes, documentation, BOM) and the technical specifications in [`docs/specs/`](../docs/specs/README.md) are licensed under:
 
 **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)**
 
@@ -189,7 +189,7 @@ https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
 
 ---
 
-**Last Updated**: 2026-11-19  
+**Last Updated**: 2026-12-10  
 **License Version**: CC BY-NC-ND 4.0  
 **Transition Plan**: See roadmap above  
 **Questions**: info@aliahumanoid.com

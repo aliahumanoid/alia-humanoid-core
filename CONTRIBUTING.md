@@ -2,7 +2,7 @@
 
 Thanks for your interest in contributing! 
 
-## Current Contribution Scope (March 2026)
+## Current Contribution Scope (reviewed December 2026)
 
 Alia is publicly documented, but the contribution surface is intentionally narrow during the current Phase 0 validation cycle.
 
@@ -18,11 +18,11 @@ Alia is publicly documented, but the contribution surface is intentionally narro
 - STL modifications
 - New CAD assets intended as canonical project hardware
 
-Why: the public hardware release is still STL-only under CC BY-NC-ND, so hardware design feedback is valuable, but hardware geometry changes are not part of the active PR surface yet. See `hardware/LICENSE.md` for the current release boundary.
+Why: the public mechanical release is still STL-only under CC BY-NC-ND, so hardware design feedback is valuable, but hardware geometry changes are not part of the active PR surface yet. See `hardware/LICENSE.md` for the current release boundary.
 
 ## Who This Repo Is Useful For Right Now
 
-Alia is exploring humanoid mechanics with **radical transparency**: we document what works and what does not, inside real human constraints.
+Alia documents its humanoid mechanics work in public: what works and what does not, inside real human constraints.
 
 This repository is most useful today if you want to:
 - Follow a real lower-body humanoid validation effort as it evolves
@@ -37,7 +37,7 @@ Phase 0 is still a high-barrier prototype stage. That means the most valuable ex
 ## Ground Rules
 
 - Use English for code comments, documentation, and issues
-- Hardware design files are currently STL-only under CC BY-NC-ND; feedback is welcome, but hardware geometry changes are not accepted as PRs yet
+- Mechanical design files are currently STL-only under CC BY-NC-ND; feedback is welcome, but hardware geometry changes are not accepted as PRs yet
 - Keep commits small and logically scoped
 - Be respectful and constructive in discussions
 
@@ -210,7 +210,7 @@ We don't have automated tests yet (Phase 0), but manual validation is expected.
 
 ## What NOT to Contribute (Yet)
 
-- ❌ **Canonical hardware geometry changes** — use issues for now while hardware remains STL-only
+- ❌ **Canonical hardware geometry changes** — use issues for now while the mechanical release remains STL-only
 - ❌ **CAD files / STL modifications intended for merge** — wait for STEP/CAD release stages
 - ❌ **Large binary assets** — Use external hosting and link instead
 - ❌ **Breaking API changes** — Discuss in issue first
@@ -223,7 +223,8 @@ We don't have automated tests yet (Phase 0), but manual validation is expected.
 By contributing you agree:
 
 - **Code contributions:** Licensed under GPLv3 (same as project software from July 2026)
-- **Hardware contributions:** Subject to phased licensing roadmap (see `hardware/LICENSE.md`)
+- **Protocol specification contributions** (`software/docs/CAN_SYSTEM_ARCHITECTURE.md`, `software/docs/CAN_FIRMWARE_UPDATE_PROTOCOL_SPEC.md`): Licensed under MIT, like the specifications themselves
+- **Hardware contributions** (files in `hardware/` and the specifications in `docs/specs/`): Subject to phased licensing roadmap (see `hardware/LICENSE.md`)
   - Your contributions remain attributed
   - You agree to licensing transitions as hardware matures
   - Already-published releases keep the license they shipped under (irrevocable for obtained

@@ -23,8 +23,8 @@ only, without relying on USB serial as the primary debugging path.
 
 - Firmware on the controller matches the current diagnostics baseline
 - Jetson host CAN path is wired and reachable
-- Mechanical setup is safe for motion at home / hold / small nudge
-- Emergency stop path is functional
+- Mechanical setup is safe for motion at home / hold / small nudge; the limb is supported and every tendon is seated and taut
+- A physical emergency stop that cuts the motor supply is wired and tested; the host's CAN e-stop does not replace it. Read [Known safety limitations](../../SAFETY_LIMITATIONS.md) before powering the joint
 - The operator can capture:
   - Jetson session log
   - JSONL diagnostic history
@@ -73,6 +73,7 @@ Pass condition:
 
 ### Phase 2 — Startup
 
+- While startup runs, the `E` key (CAN e-stop) is not processed until startup ends: keep a hand on the physical stop
 - Press `S`
 - Wait for startup to complete
 - Confirm TUI reaches a nominal ready state
@@ -97,7 +98,7 @@ Pass condition:
 
 ### Phase 4 — Fault Visibility
 
-Trigger one representative fault class that is safe on the bench.
+Trigger one representative fault class that is safe on the bench. Support the limb first: a fault that e-stops cuts motor power, and a tendon-driven limb falls.
 
 Recommended choices:
 
@@ -134,8 +135,9 @@ Pass condition:
 
 ### Phase 6 — Recovery
 
+- After an e-stop on `rev_d` boards, before anything else: power-cycle (motor supply first, then USB), then run the startup again. Do not press `S` or restart the host controller before that power cycle: when it finds an e-stop latched, the host may send `PRETENSION_ALL` on its own, and `PRETENSION` is not a recovery ([Known safety limitations](../../SAFETY_LIMITATIONS.md))
 - Clear the underlying fault cause if safe
-- Re-run discover or startup as needed
+- Re-run discover or startup as needed (after an e-stop, only after the power cycle above)
 - If using `E-stop`, confirm post-`E-stop` behavior is explicit and understandable
 - Confirm the system does not silently resume with unresolved latched faults
 

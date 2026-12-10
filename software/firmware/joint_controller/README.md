@@ -3,16 +3,18 @@
 ## Build Quickstart (EN)
 
 - Requirements: PlatformIO (VS Code extension or CLI), Internet on first build.
-- Board/Env: `pico2` (Arduino core: Earle Philhower for RP2350).
+- Board/Env: `pico2_debug_rev_d` for the published rev_d logic and power boards (Arduino core: Earle Philhower for RP2350). Only the `pico2_debug_rev_d*` environments define `SAFETY_BOARD_REV_D`. The others (`pico2`, the PlatformIO default `pico2_debug`, the `pico2_slot_a/b` images) never drive the power board's enable line or read its monitoring: on rev_d boards the motor supply stays off. See [PINOUT.md](PINOUT.md) and [Known safety limitations](../../../SAFETY_LIMITATIONS.md).
 - Serial monitor speed: `115200`.
 
 Commands (from this folder):
 ```
-pio run -t clean -e pico2   # Clean
-pio run -e pico2            # Build
-pio run -e pico2 -t upload  # Upload (when a Pico 2 is connected)
+pio run -t clean -e pico2_debug_rev_d   # Clean
+pio run -e pico2_debug_rev_d            # Build
+pio run -e pico2_debug_rev_d -t upload  # Upload (when a Pico 2 is connected)
 pio device monitor -b 115200
 ```
+
+`flash_all.sh` builds the `pico2` environment: do not use it on rev_d boards.
 
 Notes:
 - Keep all protocol messages that start with `EVT:` unchanged; they are used by the host application.
