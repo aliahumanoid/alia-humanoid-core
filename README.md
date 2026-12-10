@@ -1,9 +1,21 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/alia-banner-dark.png">
-    <img src="docs/media/alia-banner-light.png" alt="Alia - Humanoid Design" width="100%">
-  </picture>
+  <a href="https://aliahumanoid.com/project/#how-the-joints-are-driven">
+    <img src="docs/media/alia-header-design-model.jpg" alt="Alia – Humanoid Design logo, and a line drawing of the design model of both legs inside the human leg model it started from: side, front and three-quarter views and a hip detail; hip 3 DOF, knee 1, ankle 2; thigh 394 mm, shank 440 mm, hips 182 mm apart. Design, not hardware." width="100%">
+  </a>
 </p>
+
+<table>
+<tr>
+<td align="center">
+<a href="https://aliahumanoid.com/updates/2026/06/walking-gait-12-dof-legs/">
+  <img src="docs/media/hero/walking-sim-demo.gif" alt="The 12-DOF legs walking in physics simulation, not on hardware" width="60%">
+</a>
+</td>
+</tr>
+<tr>
+<td align="center"><i>Walking gait in physics simulation (June 2026): a policy for the 12-DOF legs, trained by motion tracking on one reference gait. Simulation, not hardware.</i></td>
+</tr>
+</table>
 
 # Alia Humanoid
 
@@ -44,19 +56,6 @@
 <tr>
 <td align="center"><i>Knee joint overlay — Joint Design Log #002</i></td>
 <td align="center"><i>Right knee prototype — 1-DOF motion test</i></td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td align="center">
-<a href="https://x.com/AliaHumanoid/status/2062545958991265831">
-  <img src="docs/media/hero/walking-sim-demo.gif" alt="Walking gait of the 12-DOF legs in physics simulation (June 2026)" width="60%">
-</a>
-</td>
-</tr>
-<tr>
-<td align="center"><i>Walking gait in physics simulation (June 2026): a policy for the 12-DOF legs, trained by motion tracking on one reference gait. Simulation, not hardware.</i></td>
 </tr>
 </table>
 
