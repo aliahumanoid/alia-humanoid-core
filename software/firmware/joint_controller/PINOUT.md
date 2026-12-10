@@ -117,7 +117,7 @@ safety_motor_power_enable();     // Enable power after full init
 // In Core1 loop — called every iteration (rate-limited internally)
 safety_watchdog_kick();          // Kick external MAX6369 + internal RP2350 WDT
 
-// Emergency stop — immediate hardware cutoff
+// Emergency stop — hardware cutoff
 safety_motor_power_disable();    // GP22 LOW → motor power cut (time to zero torque not measured)
 
 // Recovery after e-stop: do NOT re-enable from a motion command (PRETENSION).
@@ -127,8 +127,8 @@ safety_motor_power_disable();    // GP22 LOW → motor power cut (time to zero t
 **Safety Behavior:**
 - MCU freeze → watchdog timeout → MOSFETs OFF → motor torque removed; a tendon-driven limb is not held and falls
   (only when a watchdog is actually active — not the case on `rev_d` today)
-- Software disable (GP22 LOW) → Immediate power cutoff
-- Both paths independent of MCU software state
+- Software disable (GP22 LOW) → the power stage cuts motor power; the time to zero torque has not been measured ([SAFETY_LIMITATIONS.md](../../../SAFETY_LIMITATIONS.md))
+- The watchdog path is independent of the MCU software state (when a watchdog is active); the software-disable path needs the firmware running
 
 ### Rev D Split Power Board
 

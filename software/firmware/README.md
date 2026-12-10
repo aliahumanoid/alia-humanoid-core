@@ -22,10 +22,10 @@ The RP2350 provides:
 
 ```bash
 # From software/ directory
-make run MODE=firmware-controller ENV=pico2
+make run MODE=firmware-controller ENV=pico2_debug_rev_d
 
 # Or directly with PlatformIO
-cd joint_controller && ~/.platformio/penv/bin/pio run
+cd joint_controller && ~/.platformio/penv/bin/pio run -e pico2_debug_rev_d
 ```
 
 See `joint_controller/README.md` for detailed build instructions, protocol documentation, and safety considerations.

@@ -17,6 +17,12 @@ This directory contains authoritative technical specifications for all mechanica
 
 ---
 
+## License
+
+The specifications in this directory are hardware documentation, licensed under CC BY-NC-ND 4.0 with the hardware files: see [hardware/LICENSE.md](../../hardware/LICENSE.md). The protocol specifications are not here: [CAN_SYSTEM_ARCHITECTURE.md](../../software/docs/CAN_SYSTEM_ARCHITECTURE.md) and [CAN_FIRMWARE_UPDATE_PROTOCOL_SPEC.md](../../software/docs/CAN_FIRMWARE_UPDATE_PROTOCOL_SPEC.md), in `software/docs/`, are MIT, as marked at the top of each.
+
+---
+
 ## Specification Documents
 
 | Document | Scope | Status |
