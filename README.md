@@ -1,14 +1,14 @@
 <p align="center">
-  <a href="https://aliahumanoid.com/project/">
-    <img src="docs/media/alia-header-design-model.jpg" alt="Alia – Humanoid Design. Line drawing of the design model of both legs inside the human leg model the design started from (amber): lateral, front and three-quarter views, a hip detail and the title block." width="100%">
+  <a href="https://aliahumanoid.com/project/#how-the-joints-are-driven">
+    <img src="docs/media/alia-header-design-model.jpg" alt="Alia – Humanoid Design logo, and a line drawing of the design model of both legs inside the human leg model it started from: side, front and three-quarter views and a hip detail; hip 3 DOF, knee 1, ankle 2; thigh 394 mm, shank 440 mm, hips 182 mm apart. Design, not hardware." width="100%">
   </a>
 </p>
 
 <table>
 <tr>
 <td align="center">
-<a href="https://x.com/AliaHumanoid/status/2062545958991265831">
-  <img src="docs/media/hero/walking-sim-demo.gif" alt="Walking gait of the 12-DOF legs in physics simulation (June 2026)" width="60%">
+<a href="https://aliahumanoid.com/updates/2026/06/walking-gait-12-dof-legs/">
+  <img src="docs/media/hero/walking-sim-demo.gif" alt="The 12-DOF legs walking in physics simulation, not on hardware" width="60%">
 </a>
 </td>
 </tr>
