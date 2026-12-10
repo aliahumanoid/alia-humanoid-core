@@ -75,7 +75,7 @@ We design inside real human dimensions instead of a larger envelope. That constr
 The software follows an open-core boundary: this repository carries the **replication core** — firmware, protocols, base host operation, hardware documentation, and results. Advanced lab tooling (calibration campaigns, learning-control experiments, gait tooling) is developed in a private suite and opens progressively as milestones mature. Results, Joint Design Logs and technical notes continue to be published. We publish what fails alongside what works; simulation results are labeled as simulation results.
 
 ### Latest Updates
-- 2026-11-09: **Joint Design Log #003 (Hip)**: the three-axis hip on the bench, hanging free. One cycle of our simulated walk replayed at half speed on all three axes (about 0.25° rms on flexion, 0.1° on the roll), then a synthetic gait-like cycle at full speed on the two tendon axes with the roll held still (about 0.6° rms on flexion, 0.15° on abduction); the joint was stopped twice that day without our asking. [YouTube](https://youtu.be/a9sh70xy4z0) · [X post](https://x.com/AliaHumanoid/status/2119707647737819585) · [details](PUBLIC_UPDATES.md)
+- 2026-11-09: **Joint Design Log #003 (Hip)**: the three-axis hip on the bench, hanging free. One cycle of our simulated walk replayed at half speed on all three axes (about 0.25° rms on flexion, 0.1° on the roll), then a synthetic gait-like cycle at full speed on the two tendon axes with the roll held still (about 0.6° rms on flexion, 0.15° on abduction); the joint was stopped twice that day without our asking. [YouTube](https://youtu.be/a9sh70xy4z0) · [X post](https://x.com/AliaHumanoid/status/2119707647737819585) · [details](PUBLIC_UPDATES.md) · [entry](https://aliahumanoid.com/updates/2026/11/joint-design-log-003-hip/)
 - 2026-09: **Hip roll motor integrated**: the two tendon-driven DOFs and the direct-drive roll run together on one joint controller; first runs, no numbers published. Results from later runs: Joint Design Log #003 (2026-11-09)
 - 2026-08-27: **Hip on the bench: first runs at full speed.** The 2-DOF tendon-driven hip tracks a gait-like reference (flexion and abduction sines in quadrature, 1.1 s cycle), free swing with no external load, with one learned feed-forward correction from a previous run (uncorrected at the same speed: 6.0° / 2.0° rms): 27 cycles, 2.95° / 1.37° rms, repeatable run to run — [X post](https://x.com/AliaHumanoid/status/2092992852150108425) (the post calls it the simulation policy's walking trajectory; the reference was a synthetic gait-like cycle)
 - 2026-08: Direct-drive hip roll validated on a separate single-motor bench, free shaft (reference persistence, sweeps; a segment of the simulated walking trajectory tracked on hardware at about 0.3° rms with the motor's internal position loop, after timing and learned corrections)
@@ -203,7 +203,7 @@ Bench bring-up: [Jetson single-controller checklist](software/docs/JETSON_SINGLE
 
 ## Current Status (Phase 0)
 
-Last reviewed: 2026-11-19. Ankle and knee validated as single-controller baselines; hip on the bench; walking shown in simulation only.
+Last reviewed: 2026-12-10. Ankle and knee validated as single-controller baselines; hip on the bench; full right leg (hip, knee and ankle mounted together on a gantry) on the bench, tests in progress; walking shown in simulation only. [Full status →](https://aliahumanoid.com/status/)
 
 | Component | Status | License | Notes |
 |-----------|--------|---------|-------|
@@ -221,7 +221,7 @@ See our [licensing roadmap](hardware/LICENSE.md) for details on what is released
 
 - 📺 **[YouTube Channel](https://www.youtube.com/@aliahumanoid)** — Design logs, demos, technical breakdowns
 - 🐦 **[X/Twitter (@AliaHumanoid)](https://x.com/AliaHumanoid)** — Project updates, iteration logs
-- 🌐 **[Website](https://aliahumanoid.com)** — Project overview and roadmap
+- 🌐 **[Website](https://aliahumanoid.com)** — [Status](https://aliahumanoid.com/status/), dated updates and technical notes
 - 📝 **[Public Updates](PUBLIC_UPDATES.md)** — Public milestone log and release notes
 - 📖 **[Documentation](software/README.md)** — Software architecture, protocols, build guides
 - 📐 **[Technical Specs](docs/specs/README.md)** — Joint specifications, motor specs, tendon specs
@@ -250,7 +250,7 @@ See our [licensing roadmap](hardware/LICENSE.md) for details on what is released
 
 ## What Comes Next
 
-**Next, in order, no dates:** the full right leg, hip, knee and ankle mounted together; then the left side. Hardware files open in validation-gated steps; see [License](#license).
+**Next, in order, no dates:** the right leg, filmed moving through a slow walk on the gantry; then the left side. Hardware files open in validation-gated steps; see [License](#license).
 
 ---
 
