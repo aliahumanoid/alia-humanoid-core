@@ -90,8 +90,10 @@ We document **both successes and failures** transparently. Each result appears o
 Notes tied to the results below. The full list, which takes precedence over this README, is [Known safety limitations](SAFETY_LIMITATIONS.md).
 
 - After an e-stop, follow [Known safety limitations](SAFETY_LIMITATIONS.md): on `rev_d` boards, power-cycle (motor supply first, then USB) and run the startup again; never recover with `PRETENSION`
-- **Hip:** the published firmware has a known sign error in the hip's outer position loop. Do not run the hip tendon axes in closed loop with it; see [Known safety limitations](SAFETY_LIMITATIONS.md).
-- **Auto-mapping** (every tendon-driven joint, the hip included): at the end of a mapping run the joint is released and the limb can fall: support the limb at the end of the mapping and re-seat the tendons before the next startup; see [Known safety limitations](SAFETY_LIMITATIONS.md)
+- **Hip:** the published firmware has a known sign error in the hip's outer position loop. Do not start the hip tendon axes with it, startup already closes the loop; see [Known safety limitations](SAFETY_LIMITATIONS.md).
+- **Auto-mapping** (every tendon-driven joint, the hip included): at the end of a mapping run the joint is released and the limb can fall: before you start, set up a stand or a strap to catch it (do not hold it by hand), and re-seat the tendons before the next startup; see [Known safety limitations](SAFETY_LIMITATIONS.md)
+- **Knee:** do not start a knee with the published firmware, even with lower torque limits: startup already closes the loop. We are not running ours until we have tested new values. See [Known safety limitations](SAFETY_LIMITATIONS.md)
+- **Host web page:** it has no login; keep it on the computer that runs it. See [Known safety limitations](SAFETY_LIMITATIONS.md)
 - UHMWPE tendons: in use at current bench loads; the configured motor torque limits have not yet been checked against the rope's breaking load ([Known safety limitations](SAFETY_LIMITATIONS.md))
 
 ### ✅ Validated On Hardware (Phase 0)

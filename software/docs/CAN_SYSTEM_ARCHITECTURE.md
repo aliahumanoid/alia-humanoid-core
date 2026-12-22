@@ -614,7 +614,8 @@ Loop2 uses terminal safety semantics for motor-feedback faults that would otherw
 motor feedback NaN/range, motor-angle jump, missed 0xA4 reply after bootstrap, and dangerous oscillation latch motor
 power off and force Loop1 recovery. Since 2026-07-03 the feedback faults are streak-gated (3 consecutive bad cycles,
 ~12 ms @250 Hz, mirroring the tendon-encoder cut) so a single transient no longer power-cuts; the oscillation latch
-uses a higher Loop2-specific amplitude threshold (6 deg vs 3) because its response is terminal.
+uses a higher Loop2-specific amplitude threshold (6 deg vs 3) because its response is terminal. In practice the
+oscillation check never acts: see [Known safety limitations](../../SAFETY_LIMITATIONS.md).
 
 **Cascade slope scaling (0x06)** (added 2026-07-03, global, opt-in):
 
@@ -646,7 +647,7 @@ continue holding inside the motor controller. Then it:
 - holds active outer/inner impedance overrides inactive while `watchdog_timed_out=true`
 - keeps the DOF in local HOLDING until:
   - a new `SET_IMPEDANCE` arrives, or
-  - an explicit disable / E-Stop / startup reset occurs
+  - an explicit disable (which holds again at the current angle), an E-Stop or a startup reset occurs
 
 This avoids the artificial kick that was previously caused by restoring the
 saved PID parameters exactly when the watchdog expired.
@@ -907,7 +908,9 @@ The host behavior is frozen as follows:
 #### 4.5.6 Regression Checklist for the Frozen Path
 
 Any protocol or host change that claims to preserve the frozen baseline should
-continue to pass this bench checklist:
+continue to pass this bench checklist. Do not run it for now: items 1, 3 and 4 run a knee in closed
+loop, and item 2 needs the ankle's zero, map and torque limits set first. See
+[Known safety limitations](../../SAFETY_LIMITATIONS.md).
 
 1. [run_knee_right_can_only.sh](../host/jetson_controller/run_knee_right_can_only.sh)
    - startup succeeds

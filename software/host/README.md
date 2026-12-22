@@ -32,7 +32,8 @@ The host application automatically loads joint definitions from `software/joint_
 **To update joint configurations:**
 1. Edit `software/firmware/joint_controller/include/config_presets.h`
 2. Run: `python software/scripts/extract_joint_config.py`
-3. Restart the host application
+3. Build and flash the firmware: until then the board keeps the old limits
+4. Restart the host application
 
 See `software/docs/JOINT_CONFIG_SYNC.md` for details.
 
@@ -88,7 +89,7 @@ Use PlatformIO extension in VS Code:
 
 ## Environment Variables
 
-- `FLASK_HOST` - Server host (default: `0.0.0.0`)
+- `FLASK_HOST` - Server host (default: `127.0.0.1`, this computer only). The page has no login: with `0.0.0.0` every device on the network can move the motors, see [Known safety limitations](../../SAFETY_LIMITATIONS.md)
 - `FLASK_PORT` - Server port (default: `5001`)
 - `FLASK_DEBUG` - Debug mode (default: `False`)
 - `BAUD_RATE` - Serial baud rate (default: `115200`)

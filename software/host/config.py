@@ -24,7 +24,9 @@ from pathlib import Path
 BAUD_RATE = int(os.environ.get('BAUD_RATE', 115200))
 
 # ==================== Flask Server Configuration ====================
-FLASK_HOST = os.environ.get('FLASK_HOST', '0.0.0.0')
+# The web page has no login: whoever reaches this port can move the motors.
+# Set FLASK_HOST=0.0.0.0 only on a network where you trust every device.
+FLASK_HOST = os.environ.get('FLASK_HOST', '127.0.0.1')
 FLASK_PORT = int(os.environ.get('FLASK_PORT', 5001))
 FLASK_DEBUG = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
 

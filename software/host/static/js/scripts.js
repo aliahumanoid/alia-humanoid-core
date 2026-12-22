@@ -184,7 +184,7 @@ function getStartupReasonMessage(jointName, dofIndex, reason) {
     const dofLabel = dofInfo ? formatDofName(dofInfo.name, `DOF ${dofIndex}`) : `DOF ${dofIndex}`;
 
     if (reason === 'REFERENCE_REQUIRED') {
-        return `Startup needs a saved reference on ${jointName} DOF ${dofIndex} (${dofLabel}). Use "Set Reference DOF ${dofIndex}" at a known safe pose, then re-run startup.`;
+        return `Startup needs a saved reference on ${jointName} DOF ${dofIndex} (${dofLabel}). Use "Set Reference DOF ${dofIndex}" with the joint at ${(dofInfo?.zero_angle_offset ?? 0).toFixed(0)}°, then re-run startup.`;
     }
     if (reason === 'PARTIAL_HOLD') {
         return `Startup partial on ${jointName} DOF ${dofIndex} (${dofLabel}): encoder data is not valid enough to enter hold safely.`;
@@ -5437,7 +5437,7 @@ function sendSetZeroForDof(dof) {
     // Build confirmation message with explicit angle reference
     let angleMessage = '';
     if (zeroAngleOffset !== 0) {
-        angleMessage = `This will set the current position as reference (${zeroAngleOffset.toFixed(1)}°).`;
+        angleMessage = `This will set the current position as reference (${zeroAngleOffset.toFixed(1)}°). Go on only if the joint is held in that pose: see SAFETY_LIMITATIONS.md.`;
     } else {
         angleMessage = `This will set the current position as zero reference.`;
     }
@@ -5729,7 +5729,7 @@ function fallbackToSerialEncoderTest(jointType) {
         }
     }, intervalMs);
     
-    appendStatusMessage(`🔄 Encoder test started for ${jointType} via Serial (interval: ${intervalMs}ms)`);
+    appendStatusMessage(`⚠️ No angles over USB alone: the encoder test of ${jointType} needs the CAN connection`);
 }
 
 /**

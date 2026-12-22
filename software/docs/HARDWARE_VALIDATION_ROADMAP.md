@@ -239,7 +239,7 @@
 - [ ] Skew between commands to the 2 controllers < 20ms (1 period)
 - [ ] No CAN error/overrun on the host bus
 - [ ] Recovery from controller restart: Jetson detects and re-initializes
-- [ ] Recovery from Jetson restart: controllers go safe (watchdog)
+- [ ] Recovery from Jetson restart: controllers hold their position with torque on (watchdog)
 - [ ] CAN bus utilization < 70% (headroom for telemetry)
 
 **Evidence already collected on the bench (2026-03-31):**
@@ -423,7 +423,7 @@ L7    Two legs           🔲  After L6
 
 Recommended order, given the actual bench state:
 
-1. **Freeze `KNEE_RIGHT + ANKLE_RIGHT` as the Jetson regression bench**
+1. **Freeze `KNEE_RIGHT + ANKLE_RIGHT` as the Jetson regression bench** (on hold: do not start a knee for now, see [SAFETY_LIMITATIONS.md](../../SAFETY_LIMITATIONS.md))
    - stop using this bench for exploratory refactors
    - use it to verify that future changes do not break:
      - nominal startup

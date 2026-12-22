@@ -162,7 +162,8 @@ here, and the host tools that drive it are not part of this repository.
    enabling motion.
 4. Keep serial disconnected unless the CAN path itself is the thing under investigation.
 
-Representative launch commands from `software/host/jetson_controller/`:
+Representative launch commands from `software/host/jetson_controller/` (for now, do not press `S` with a
+knee or a hip in the set, see [Known safety limitations](../../SAFETY_LIMITATIONS.md)):
 
 ```bash
 ./run_knee_right_can_only.sh

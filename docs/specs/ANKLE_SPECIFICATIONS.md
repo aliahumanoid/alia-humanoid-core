@@ -27,7 +27,8 @@ The ankle is a **2-DOF joint** using **antagonistic tendon-driven actuation** wi
 |-----------|-------|-------|
 | Motion | Plantarflexion / Dorsiflexion | Foot up/down |
 | Range | **-50° to +25°** | Plantar negative, dorsi positive |
-| Reference Zero | Foot perpendicular to shin | Anatomical neutral |
+| Angle zero | Foot perpendicular to shin | Anatomical neutral. Not the pose for Set Zero: see [Known safety limitations](../../SAFETY_LIMITATIONS.md) |
+| Index in firmware and web page | DOF 0 | |
 | Primary Use | Walking gait propulsion | Push-off phase |
 
 ### DOF 2 — Frontal Plane (Inversion/Eversion)
@@ -36,7 +37,8 @@ The ankle is a **2-DOF joint** using **antagonistic tendon-driven actuation** wi
 |-----------|-------|-------|
 | Motion | Inversion / Eversion | Foot roll in/out |
 | Range | **±25°** | Inversion negative, eversion positive |
-| Reference Zero | Foot aligned with shin axis | Anatomical neutral |
+| Angle zero | Foot aligned with shin axis | Anatomical neutral. Not the pose for Set Zero: see [Known safety limitations](../../SAFETY_LIMITATIONS.md) |
+| Index in firmware and web page | DOF 1 | |
 | Primary Use | Terrain adaptation | Stability on uneven ground |
 
 ---

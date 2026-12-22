@@ -2,7 +2,7 @@
 
 ## Overview
 
-The firmware enforces angle limit checks during movement execution to guarantee joint safety. Safety checks run at the outer control loop frequency within `executeControlLoop`, validating joint and motor angles at each control cycle before computing new control outputs. Movement is controlled exclusively via SET_IMPEDANCE (0x01D/0x01E). The outer loop rate is configurable via `outer_loop_divisor` (default: 500 Hz).
+The firmware checks angle limits while a joint is moving or holding, to reduce the risk of damage; it does not guarantee safety, see [Known safety limitations](../../../SAFETY_LIMITATIONS.md). The checks run within `executeControlLoop`, before computing new control outputs: joint angles at every outer loop cycle while moving and about every tenth control cycle (40 ms at 250 Hz) while holding, motor angles only in `HOLDING`. Movement is controlled exclusively via SET_IMPEDANCE (0x01D/0x01E). The outer loop rate is configurable via `outer_loop_divisor` (default: 250 Hz).
 
 ## Operation
 
@@ -19,13 +19,13 @@ Safety checks are performed within `executeControlLoop` during impedance-based m
 For each DOF, the JointController performs:
 
 1. **`isAngleInLimits(dof, angle)`**  
-   Operational limits from DOF config; wider bounds to protect against mechanical damage.
+   Physical limits from DOF config (`min_angle` / `max_angle`); wider bounds to protect against mechanical damage.
 
 2. **`isAngleInMappingLimits(dof, angle)`**  
    Mapping‑derived limits; automatically handles extended ranges when linear equations exist; more conservative for safe operation.
 
 3. **`checkMotorsInRange(dof, violation_message)`**  
-   Verifies each motor within mapping ranges with 20° safety margin; exceeding may indicate tendon breakage.
+   In `HOLDING` only, compares each motor with its mapping range ± 50°. It catches a motor driven outside its range; it does not reliably detect a broken tendon.
 
 ### Behavior on Violation
 
@@ -44,6 +44,7 @@ if (!checkSafetyForDof(dof_idx, q_curr[dof_idx], safety_message, false)) {
 2. **Error logging**: detailed violation message printed to serial
 3. **Movement termination**: function returns with `MOVEMENT_ERROR` exit code
 4. **Core0 notification**: error propagated via `MovementResult` return value
+5. **After the stop**: the joint holds at its current angle with torque on. A mapping‑limit violation, or a motor range violation that persists, cuts motor power instead, and the limb falls
 
 The movement function exits immediately upon detecting a violation. Core0 receives the error through the inter‑core `shared_data_ext` structure and can inform the host or take corrective action.
 
@@ -73,7 +74,7 @@ SAFETY ERROR: JOINT LIMIT VIOLATED - DOF 0: angle=92.50 deg [physical range: -90
 SAFETY ERROR: MAPPING LIMIT VIOLATED - DOF 1: angle=27.30 deg [safe range: -25.0 / 25.0]
 ```
 
-**Tendon breakage detection**:
+**Motor range violation** (the message text mentions tendon breakage):
 ```
 SAFETY ERROR: !!! POSSIBLE TENDON BREAKAGE !!! AGONIST motor DOF 0 out of range: 245.3 deg [safe range: -160.0 / 180.0]
 SAFETY ERROR: !!! POSSIBLE TENDON BREAKAGE !!! ANTAGONIST motor DOF 1 out of range: -195.7 deg [safe range: -170.0 / 150.0]
@@ -84,14 +85,14 @@ These messages trigger immediate movement termination and motor stop.
 ## Key Features
 
 - **Motion-integrated protection**: safety checks run at the outer loop rate during movement execution
-- **Triple‑layer defense**: operational limits → mapping limits → motor limits with tendon breakage detection
-- **Fail-safe behavior**: immediate stop and graceful error return on any violation
+- **Three layers**: physical limits → mapping limits → motor range (in `HOLDING` only)
+- **On a violation**: motors stop, then hold or power cut (see above)
 - **Zero performance impact**: checks integrated into control loop, no separate monitoring overhead
 
 ## Integration & Safety Notes
 
 - Safety checks are integrated into the control loop (`executeControlLoop` in `JointController_ControlLoop.cpp`)
-- Checks execute only during active movements when controller is initialized and encoders provide valid readings
+- The checks run in `MOVING` and `HOLDING`, with valid encoder readings. Auto-mapping checks only the joint limits, now and then; pretension and offset recalculation check none of them
 - Movement termination on violation prevents continued operation in unsafe conditions
 - Emergency stop (handled in `core1_loop`) provides independent safety mechanism with higher priority
 - Error reporting via `MovementResult` allows host software to log incidents and take corrective action

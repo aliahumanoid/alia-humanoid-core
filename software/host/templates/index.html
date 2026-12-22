@@ -598,7 +598,7 @@
                             </div>
                             <p class="text-xs text-gray-500 mt-2">
                                 <i class="fas fa-info-circle mr-1"></i>
-                                Startup runs tendon recalculation on tendon-driven DOFs, validates direct-drive references, and enters HOLDING mode. Enable auto-start to run automatically on power-up.
+                                Do not start a knee with this firmware: startup ends in HOLDING, which is closed loop. Leave auto-start off: with it set, the joint starts by itself at every restart (see SAFETY_LIMITATIONS.md).
                             </p>
                         </div>
 
@@ -690,7 +690,7 @@
                             </div>
                             <p class="text-xs text-gray-500 mt-2">
                                 <i class="fas fa-info-circle mr-1"></i>
-                                Startup runs tendon recalculation on tendon-driven DOFs, validates direct-drive references, and enters HOLDING mode. Enable auto-start to run automatically on power-up.
+                                Startup runs tendon recalculation on tendon-driven DOFs, validates direct-drive references, and enters HOLDING mode. Leave auto-start off: with it set, the joint starts by itself at every restart (see SAFETY_LIMITATIONS.md).
                             </p>
                         </div>
 
@@ -801,7 +801,7 @@
                             </div>
                             <p class="text-xs text-gray-500 mt-2">
                                 <i class="fas fa-info-circle mr-1"></i>
-                                Startup runs tendon recalculation on tendon-driven DOFs, validates direct-drive references, and enters HOLDING mode. Enable auto-start to run automatically on power-up.
+                                Do not start the hip tendon joints with this firmware: startup ends in HOLDING, which is closed loop. Leave auto-start off: with it set, the joint starts by itself at every restart (see SAFETY_LIMITATIONS.md).
                             </p>
                         </div>
 
@@ -1847,7 +1847,7 @@
                         <!-- Auto Mapping Controls -->
                         <div class="mb-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
                             <h3 class="text-sm font-semibold mb-2 text-gray-700">Automatic Mapping</h3>
-                            <p class="text-xs text-gray-600 mb-3">Automatic grid exploration for joint calibration</p>
+                            <p class="text-xs text-gray-600 mb-3">The motors drive the joint through its range, then release it and the limb can fall. Check the zero, support the limb with a stand or a strap and stay at the physical stop (see SAFETY_LIMITATIONS.md).</p>
                             
                             <!-- Progress indicator -->
                             <div id="autoMappingProgress" class="mb-3 p-2 bg-blue-50 border border-blue-200 rounded text-xs" style="display: none;">

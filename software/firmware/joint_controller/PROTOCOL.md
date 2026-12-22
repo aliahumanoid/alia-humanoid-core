@@ -23,7 +23,7 @@ Examples
 - `KNEE_RIGHT:ALL:PRETENSION_ALL`
 - `ANKLE_LEFT:0:SET_PID:MOTOR=1:KP=0.20:KI=0.00:KD=0.01:TAU=0.02`
 - `ANKLE_LEFT:0:GET_PID`
-- `ANKLE_RIGHT:0:SET_ZERO_CURRENT_POS`
+- `ANKLE_RIGHT:0:SET_ZERO_CURRENT_POS` (only with the foot at the plantar stop, see [Known safety limitations](../../../SAFETY_LIMITATIONS.md))
 - `ANKLE_RIGHT:0:RECALC_OFFSET:RECALC_TORQUE=10:RECALC_DURATION=500`
 - `ANKLE_RIGHT:0:START_MEASURE` / `ANKLE_RIGHT:0:STOP_MEASURE`
 - `ANKLE_RIGHT:0:START_TEST_ENCODER` / `ANKLE_RIGHT:0:STOP_TEST_ENCODER`
@@ -54,7 +54,7 @@ Notes
 ## 3) Safety & Limits
 
 - Emergency stop may preempt motion; host should handle `EMERGENCY STOP EXECUTED` logs and stop sending motion commands.
-- Mapping/calibration gates are enforced internally; certain moves will fail until zero/mapping data are available.
+- On tendon joints, startup and moves are refused without a map. A wrong zero, or a map made with an old zero, may go undetected: see [Known safety limitations](../../../SAFETY_LIMITATIONS.md).
 
 ## 4) Protocol Versioning
 

@@ -598,7 +598,7 @@ Expected:
 Pass criteria:
 - the failure is explicit and actionable in host output
 
-#### Step B — Set reference at a known safe pose
+#### Step B — Set reference in the pose of the preset's `zero_angle_offset` (0° in the published presets)
 
 Action:
 - place `DOF2` in a mechanically known neutral/reference pose
@@ -664,7 +664,9 @@ the Jetson bench with motor power applied:
 - the host resume path required a real fix: after a previous `E-stop`, the
   controller could still announce `ready=true` before publishing
   `ESTOP_LATCHED`; the Jetson startup FSM now waits for that delayed fault and
-  sends `PRETENSION_ALL` recovery automatically before resuming motion
+  sends `PRETENSION_ALL` recovery automatically before resuming motion. **Superseded (2026-10), do not
+  use on `rev_d`:** after an e-stop, power cycle and run the startup again, see
+  [SAFETY_LIMITATIONS.md](../../SAFETY_LIMITATIONS.md)
 
 Residual issues observed on the same bench:
 

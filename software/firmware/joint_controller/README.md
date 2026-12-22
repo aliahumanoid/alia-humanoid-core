@@ -81,8 +81,8 @@ Implements the relation between joint angle and motor angles:
 ### Key Features
 
 #### Calibration
-1. **Zero finding**
-   - Automatic routine to find joint zero
+1. **Zero setting**
+   - Set by hand in the pose of the preset (Initialization, step 4); there is no automatic routine
    - Tendon pretension management
    - Encoder offset calibration
 
@@ -133,17 +133,17 @@ Notes:
 1. Power on and hardware init
 2. Load equations/limits from flash (if present)
 3. Verify CAN communication with motors
-4. Set zero position manually if required
+4. Set zero only in the pose that matches the preset's `zero_angle_offset` (ankle: plantar stop for DOF 0, inversion stop for DOF 1, not neutral). Tendon joints: motor supply off, then restart the board and map again. Direct-drive roll: place it by hand with motor power off, then power the motor: it supplies the angle. See [Known safety limitations](../../../SAFETY_LIMITATIONS.md)
 
 ### Typical Operations
 1. **Calibration**
    ```
-   SET_ZERO_CURRENT_POS
+   SET_ZERO_CURRENT_POS   # only in the pose of Initialization, step 4
    ```
 
 2. **Motion** (via CAN impedance targets)
    ```
-   PRETENSION
+   STARTUP_SEQUENCE   # not on a knee or the hip tendon joints, see SAFETY_LIMITATIONS.md
    # Then send SET_IMPEDANCE frames via CAN (position, stiffness, damping)
    ```
 

@@ -117,7 +117,7 @@ struct MotorConfig {
   bool invert;          // Direction inversion flag
   bool is_agonist;      // true = agonist (primary), false = antagonist
   MotorRole role;       // Explicit role (supports direct-drive single motor)
-  float max_torque;     // Maximum allowed torque (mNm)
+  float max_torque;     // Torque limit in motor-driver counts (command range -2048 to 2048), not mNm or N*m
   float reduction_gear; // Gear reduction ratio (e.g., 10.0 means 10:1)
   MotorPIDParams pid;   // Inner loop PID gains for this motor
 };
@@ -159,20 +159,20 @@ struct AngleLimits {
  */
 struct ZeroMappingParams {
   // Offset recalculation parameters
-  int recalc_offset_torque;             // Torque for recalculating zero offsets (mNm)
+  int recalc_offset_torque;             // Torque for recalculating zero offsets (driver counts)
   int recalc_offset_duration;           // Duration for offset recalculation (milliseconds)
   float zero_angle_offset;              // Angle offset to apply after finding zero (degrees)
   
   // Pretensioning parameters
-  float pretension_torque;              // Initial pretension torque (mNm)
+  float pretension_torque;              // Initial pretension torque (driver counts)
   int pretension_timeout;               // Timeout for pretensioning phase (milliseconds)
   
   // Auto-mapping parameters
-  float tensioning_torque;              // Constant tension during mapping (mNm)
+  float tensioning_torque;              // Constant tension during mapping (driver counts)
   float auto_mapping_step;              // Angular step size for mapping (degrees)
   int auto_mapping_settle_time;         // Settling time between steps (milliseconds)
   float auto_mapping_speed;             // Motor speed during mapping (degrees/s)
-  float auto_mapping_resistance_torque; // Resistance torque threshold for mapping (mNm)
+  float auto_mapping_resistance_torque; // Resistance torque threshold for mapping (driver counts)
   float position_threshold;             // Position convergence threshold (degrees)
   
   // Safe mapping range (more conservative than absolute limits)
