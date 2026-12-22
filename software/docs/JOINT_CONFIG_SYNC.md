@@ -4,7 +4,7 @@
 
 Previously, joint definitions (IDs, DOF counts, angle limits, topology) were **duplicated** between:
 - **Firmware**: `firmware/joint_controller/include/config_presets.h` (C++)
-- **Host**: `host/config.py` (Python)
+- **Host**: a separate Python file, since removed
 
 This duplication caused **critical issues**:
 1. ❌ **Configuration drift**: Firmware and host had different limits and topology
@@ -45,8 +45,8 @@ We implemented an **automatic synchronization system** where:
            │ (3) Load at runtime
            ▼
 ┌─────────────────────────────────────┐
-│  config.py (Python)                 │
-│  JOINTS, MIN_ANGLES, MAX_ANGLES     │ ← Auto-populated from JSON
+│  jetson_controller/config.py        │
+│  joint topology and limits          │ ← Auto-populated from JSON
 └─────────────────────────────────────┘
 ```
 
@@ -73,12 +73,12 @@ pio run -e pico2  # → Regenerates JSON automatically
 
 ### Automatic via Makefile
 
-The Makefile also regenerates `joint_config.json` if `config_presets.h` is newer when running the host:
+The Makefile also regenerates `joint_config.json` if `config_presets.h` is newer when running the host controller:
 
 ```bash
-# Just run the host app - JSON regenerates if needed
+# Checks the config and runs the tests - JSON regenerates if needed
 cd software
-make host-run
+make host-test
 ```
 
 ### Manual
@@ -115,10 +115,7 @@ python3 scripts/extract_joint_config.py
    ```
    Until you do, the board keeps the old torque limits, angle limits and reductions, while the host already shows the new ones.
 
-4. **Restart host application** to load new config:
-   ```bash
-   make host-run
-   ```
+4. **Restart the host controller** to load the new config.
 
 The post-build script ensures firmware builds always sync the JSON.
 
@@ -130,7 +127,7 @@ The post-build script ensures firmware builds always sync the JSON.
 | `firmware/joint_controller/scripts/generate_joint_config.py` | Post-build hook (PlatformIO) | Only if build integration changes |
 | `scripts/extract_joint_config.py` | Parser/generator | Only if parsing logic changes |
 | `joint_config.json` | Generated intermediate format | ❌ NO (auto-generated) |
-| `host/config.py` | Loads JSON and exposes API | Only for non-joint configs |
+| `host/jetson_controller/config.py` | Merges the JSON with `controller.yaml` | Only for loader changes |
 | `firmware/joint_controller/platformio.ini` | Build config with post-build hook | Only for build settings |
 
 ## What Gets Synchronized
@@ -236,59 +233,22 @@ For each joint, the following data is synchronized:
 }
 ```
 
-## Python API (host/config.py)
+## Host loader (`host/jetson_controller/config.py`)
 
-The host application loads the JSON and exposes these variables:
+The host controller reads `joint_config.json` for topology and limits and `controller.yaml` for gains, stiffness and home positions. Check both without hardware:
 
-```python
-from config import JOINTS, MIN_ANGLES, MAX_ANGLES
-
-# JOINTS dictionary
-JOINTS = {
-    'KNEE_LEFT': {
-        'id': 1,
-        'name': 'Left Knee',
-        'dofs': [{'index': 0, 'name': 'flexion-extension'}]
-    },
-    'HIP_LEFT': {
-        'id': 5,
-        'name': 'Left Hip',
-        'dofs': [
-            {'index': 0, 'name': 'flexion-extension'},
-            {'index': 1, 'name': 'abduction-adduction'},
-            {'index': 2, 'name': 'internal-external-rotation'}
-        ]
-    },
-    # ...
-}
-
-# MIN_ANGLES (scalar for 1 DOF, dict for multi-DOF)
-MIN_ANGLES = {
-    'KNEE_LEFT': -30.0,  # Single DOF
-    'HIP_LEFT': {0: -30.0, 1: -45.0, 2: -40.0},  # 3 DOF
-    # ...
-}
-
-# MAX_ANGLES (scalar for 1 DOF, dict for multi-DOF)
-MAX_ANGLES = {
-    'KNEE_LEFT': 90.0,  # Single DOF
-    'HIP_LEFT': {0: 120.0, 1: 45.0, 2: 40.0},  # 3 DOF
-    # ...
-}
+```bash
+cd software/host
+python -m jetson_controller.validate_config
 ```
 
 ## Naming Conventions
 
-| Firmware (C++) | JSON | Host (Python) |
+| Firmware (C++) | JSON | Host (`controller.yaml`) |
 |----------------|------|---------------|
-| `KNEE_LEFT_CONFIG` | `"knee_left"` | `JOINTS['KNEE_LEFT']` |
-| `.name = "knee_left"` | `"config_name": "knee_left"` | `'name': "Left Knee"` |
-| `.dofs[0].name = "flexion_extension"` | `"name": "flexion_extension"` | `'name': "flexion-extension"` |
-| `.dofs[2].drive_type = DRIVE_DIRECT_DRIVE` | `"drive_type": "direct_drive"` | topology-aware UI/Jetson behavior |
-
-**Transformations**:
-- Firmware → JSON: As-is (snake_case)
-- JSON → Host: `UPPER_CASE` keys, hyphenated DOF names
+| `KNEE_LEFT_CONFIG` | `"knee_left"` | `knee_left` |
+| `.dofs[0].name = "flexion_extension"` | `"index": 0` | key `0` in `home_position_deg` and `dof_overrides` |
+| `.dofs[2].drive_type = DRIVE_DIRECT_DRIVE` | `"drive_type": "direct_drive"` | drive-type-aware behavior |
 
 ## Benefits
 
@@ -341,7 +301,7 @@ Potential improvements for future development:
 - `software/firmware/joint_controller/include/config_presets.h` - Firmware config
 - `software/scripts/extract_joint_config.py` - Parser script
 - `software/joint_config.json` - Generated JSON
-- `software/host/config.py` - Host configuration
+- `software/host/jetson_controller/config.py` - Host loader
 - `software/Makefile` - Build automation
 - `software/docs/JOINT_CONFIG_SYNC.md` - This document
 

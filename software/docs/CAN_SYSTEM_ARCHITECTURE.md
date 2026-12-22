@@ -829,7 +829,6 @@ final forever values for the full robot.
 |------|--------------------------|----------|--------|
 | Jetson nominal bench path | 50 Hz | 2000 ms | Current validated multi-controller baseline |
 | Jetson arrived-DOF keepalive | 5 Hz max (`min(200 ms, watchdog/4)`) | same as above | Keep already-arrived DOFs alive without chatty resends |
-| Webapp commissioning/debug | **Not part of this freeze** | commissioning-specific | Useful for tuning, but not the frozen production-like contract |
 
 Rationale:
 - the current validated Jetson path uses `impedance.send_rate_hz = 50` and `watchdog_ms = 2000`
@@ -1554,8 +1553,7 @@ Three 8-byte frames per DOF:
 
 **Host contract**:
 
-- Flask and Jetson decode the same CAN payload.
-- Each host app persists one JSONL file per joint with host timestamp in `software/host/logs/probe_history/`.
+- The host controller decodes the CAN payload and persists one JSONL file per joint with host timestamp in `software/host/logs/probe_history/`.
 - Host policy is free to ignore `class_code` and use raw metrics only.
 
 ---
@@ -1747,9 +1745,8 @@ Three 8-byte frames per DOF:
 | CAN IDs (definitions) | `firmware/.../src/core1.cpp` |
 | Time sync logic | `firmware/.../src/core1.cpp` |
 | Control loop (impedance + holding) | `firmware/.../src/JointController_ControlLoop.cpp` |
-| Host CAN manager | `host/can_manager.py` |
-| Host routes | `host/routes.py` |
-| UI + JS | `host/templates/index.html`, `host/static/js/scripts.js` |
+| Host CAN and protocol | `host/jetson_controller/can_bus.py`, `host/jetson_controller/protocol.py` |
+| Terminal screen | `host/jetson_controller/tui.py` |
 | Serial protocol | `firmware/.../PROTOCOL.md` |
 
 ### 14.3 Software Libraries

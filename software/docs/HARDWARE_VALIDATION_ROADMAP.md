@@ -1,5 +1,7 @@
 # Hardware Validation Roadmap
 
+> **Note (2026-12):** the web app named in this document was removed from the repository. Those passages are kept as a design record; to set up a joint today, see the [host guide](../host/README.md#set-up-a-joint-over-usb).
+
 > **Status:** Active
 > **Created:** 2026-03-23
 > **Scope:** From single-joint baseline to dual-leg assembly

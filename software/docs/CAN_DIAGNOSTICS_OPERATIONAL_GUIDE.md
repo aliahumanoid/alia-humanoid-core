@@ -108,13 +108,13 @@ Operational note for the current macOS bench:
 - this is a host-tooling quirk of the current Mac bench path, not a controller
   firmware fault
 
-### Flask Host
+### Diagnostic History
 
-The Flask host decodes and persists structured diagnostic history per joint.
+The host controller decodes and persists structured diagnostic history per joint.
 
 Relevant files:
 
-- `software/host/can_manager.py`
+- `software/host/jetson_controller/telemetry.py`
 - `software/host/diagnostic_history.py`
 
 Runtime evidence is stored under:

@@ -1,7 +1,7 @@
 """
 CAN frame encoding/decoding for the Alia joint controller protocol.
 
-Pure functions — no I/O, no state. All encoding matches can_manager.py
+Pure functions — no I/O, no state. Encoding of the host CAN frames
 byte-for-byte for protocol compatibility.
 
 CAN ID allocation:
@@ -34,7 +34,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 # ---------------------------------------------------------------------------
-# CAN ID constants (mirrors host/config.py)
+# CAN ID constants
 # ---------------------------------------------------------------------------
 CAN_ID_EMERGENCY_STOP = 0x000
 CAN_ID_TIME_SYNC = 0x002

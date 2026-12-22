@@ -5,7 +5,7 @@ This directory contains the public software stack for the Alia project.
 Structure
 ```
 software/
-├─ host/                 # Python host application (Flask + Socket.IO)
+├─ host/                 # Python host: terminal controller and CAN tools
 └─ firmware/             # Embedded firmware projects (PlatformIO)
 ```
 
@@ -19,14 +19,15 @@ Operational docs
 
 Dev Runner
 
-Use the Makefile to switch between running the host app and building firmware.
+Use the Makefile for the host and for the firmware builds.
 
-- `make run MODE=host` — run Python host (creates venv, installs deps)
+- `make host-install` — create the host venv and install its packages
+- `make host-test` — check the controller config and run the host tests, no hardware needed
 - `make run MODE=firmware-controller ENV=pico2_debug_rev_d` — build controller firmware for the published rev_d logic and power boards. The Makefile default (`ENV=pico2`) does not define `SAFETY_BOARD_REV_D`, so on rev_d boards it does not drive the power board's enable and monitoring; see `firmware/joint_controller/PINOUT.md` and [Known safety limitations](../SAFETY_LIMITATIONS.md)
 - `make fw-monitor-controller PORT=/dev/tty.usbmodemXXXXX` — serial monitor 115200
 
 PlatformIO path (optional)
-- If you don't have `pio` globally, PlatformIO is also installed inside the host venv.
+- If you don't have `pio` globally, install it inside the host venv: `host/.venv/bin/pip install platformio`.
 - Pass `PIO=host/.venv/bin/pio` to Makefile targets, e.g.:
   - `make run MODE=firmware-controller ENV=pico2_debug_rev_d PIO=host/.venv/bin/pio`
 
@@ -34,11 +35,6 @@ Flash & Monitor via VS Code
 - You can use the PlatformIO VS Code extension to upload/monitor without CLI.
 - Open `software/firmware/joint_controller` as a project in VS Code and use the PIO toolbar (Upload, Monitor).
 
-Host notes
-- The dev server uses Werkzeug with `allow_unsafe_werkzeug=True` for local runs only.
-- For production-like tests, prefer a proper SocketIO server (e.g., `eventlet` or `gunicorn` + `gevent`).
-
-Host quickstart (manual)
-- `cd software/host && python3 -m venv .venv && source .venv/bin/activate`
-- `pip install -r requirements.txt`
-- `python main.py` then open `http://localhost:5001`
+Host
+- Set up a joint (profile, zero, map) with text commands over USB: [host guide](host/README.md#set-up-a-joint-over-usb)
+- Run it from the terminal controller: [single-controller checklist](docs/JETSON_SINGLE_CONTROLLER_BRINGUP_CHECKLIST.md)

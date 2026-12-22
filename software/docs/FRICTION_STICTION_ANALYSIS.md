@@ -139,11 +139,10 @@ units required to initiate motion with no load). Under tendon load, may need hig
 
 ### Runtime Configuration
 
-Parameters are set via the `CMD:FRICTION_FF` serial command or the
-**Friction Feedforward** panel in the web UI:
+Parameters are set via the `FRICTION_FF` serial command:
 
 ```
-CMD:FRICTION_FF FRIC_EN=1 FRIC_TORQUE=30 FRIC_SPEED=3.0
+CMD:ANKLE_RIGHT:0:FRICTION_FF:FRIC_EN=1:FRIC_TORQUE=30:FRIC_SPEED=3.0
 ```
 
 All three parameters are optional in the same command.
@@ -152,8 +151,6 @@ All three parameters are optional in the same command.
 
 The feedforward value is visible in the PID diagnostics:
 - **CAN frame 0x470** (Inner PID Terms): byte 6-7 = `inner_ff_term` (int16, scaled x100)
-- **UI chart**: "Inner PID Terms" → FF trace (gray)
-- **CSV export**: column `inner_ff` (when P/I/D breakdown is enabled)
 
 ---
 
@@ -161,7 +158,6 @@ The feedforward value is visible in the PID diagnostics:
 
 ### Starting Point
 1. Enable with default values: `FRIC_EN=1 FRIC_TORQUE=30 FRIC_SPEED=3.0`
-   (or use the toggle in the Velocity Tuning panel of the web UI)
 2. Run a slow ramp (10 to 70 deg, ~10s) and record PID diagnostics CSV
 3. Compare with baseline (FRIC_EN=0): look at stuck sample count in first/last 30 samples
 

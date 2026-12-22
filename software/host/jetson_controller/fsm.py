@@ -403,8 +403,8 @@ class StartupFSM:
             logger.info(f"Starting up {key} (id={jcfg.joint_id})")
 
             # Optional recovery step: re-enable motor power after a previous E-stop.
-            # Keep disabled by default so the startup path matches the webapp's
-            # CAN startup sequence more closely while debugging controller issues.
+            # Keep disabled by default so the startup path is only the
+            # CAN startup sequence while debugging controller issues.
             if config.startup_pretension_all:
                 arb_id, data = encode_pretension_all(jcfg.joint_id)
                 await can_bus.send(arb_id, data)
@@ -525,7 +525,7 @@ class StartupFSM:
 
                 # Build 4-frame sequence: position + outer gains + inner gains + tau_ff
                 # Frame 3 explicitly sets tau_ff=0 to clear any stale feedforward
-                # from a previous session (webapp or earlier Jetson run).
+                # from a previous session (an earlier run).
                 frames = [
                     encode_set_impedance_frame0(
                         jcfg.joint_id, dof,
@@ -603,7 +603,7 @@ class StartupFSM:
             now = time.monotonic()
 
             # Keep active DOFs at full rate, but refresh already-arrived DOFs more slowly.
-            # This matches the webapp behavior and avoids unnecessary CAN traffic while
+            # This avoids unnecessary CAN traffic while
             # another DOF/controller is still converging.
             for key, jcfg in config.joints.items():
                 for dof, target_deg in jcfg.home_position_deg.items():

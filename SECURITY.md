@@ -8,7 +8,7 @@ especially anything that touches the safety-relevant paths:
   encoder-fault responses)
 - the host↔controller CAN protocol and its failure modes
 - the CAN firmware-update path
-- the host web interface
+- the host software
 
 ## How to report
 
