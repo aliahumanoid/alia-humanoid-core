@@ -6,6 +6,12 @@ Structured log of outward-facing progress notes. Updates published as milestones
 
 ---
 
+## 2026-12 — Web control page removed
+
+We no longer use it. Joint set-up is now documented as text commands over USB; our bench scripts are not public yet.
+
+---
+
 ## 2026-11-09 — Joint Design Log #003: the hip
 
 **Published:** [Joint Design Log #003 (Hip)](https://youtu.be/a9sh70xy4z0) on YouTube.
