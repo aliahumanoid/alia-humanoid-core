@@ -1,5 +1,7 @@
 # Slack Detection and Tension Trim
 
+> **Note (2026-12):** the web app named in this document was removed from the repository. Those passages are kept as a design record; to set up a joint today, see the [host guide](../host/README.md#set-up-a-joint-over-usb).
+
 ## Status
 
 Working document for the tendon-slack / bias problem.

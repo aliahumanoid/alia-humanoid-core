@@ -1,5 +1,7 @@
 # Universal Firmware Provisioning
 
+> **Note (2026-12):** the web app named in this document was removed from the repository. Those passages are kept as a design record; to set up a joint today, see the [host guide](../host/README.md#set-up-a-joint-over-usb).
+
 **Status:** Draft Design
 **Date:** 2026-03-29
 **Scope:** Replace build-time `ACTIVE_JOINT` selection with persistent on-board provisioning

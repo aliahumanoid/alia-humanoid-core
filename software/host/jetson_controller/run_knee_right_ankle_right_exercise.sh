@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+echo "Do not run this for now: it starts and moves a knee with no key press. See SAFETY_LIMITATIONS.md." >&2
+exit 1
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 HOST_DIR="$(dirname "$SCRIPT_DIR")"
 VENV_DIR="$HOST_DIR/.venv"

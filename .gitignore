@@ -28,7 +28,6 @@ software/host/logs/
 software/host/serial_communication_*.log
 software/host/calibration_data/
 software/host/can_config.json
-software/host/mapping_data/*.json
 
 # Local debug notes/artifacts
 docs/debug/

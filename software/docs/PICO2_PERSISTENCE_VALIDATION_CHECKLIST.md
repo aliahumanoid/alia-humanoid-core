@@ -265,15 +265,14 @@ validate persistence for:
 
 Use the existing host control paths already wired in the repo:
 
-- PID save/load via host UI or host routes
+- PID save/load via the `SAVE_PID` / `LOAD_PID` serial commands
 - linear-equation save/load via CAN
 - offset checks via host command path
 - encoder-offset query via CAN
 
 Relevant implementation points:
-- [routes.py](../host/routes.py)
-- [serial_handler.py](../host/serial_handler.py)
-- [can_manager.py](../host/can_manager.py)
+- [PROTOCOL.md](../firmware/joint_controller/PROTOCOL.md)
+- [protocol.py](../host/jetson_controller/protocol.py)
 
 ### Phase B1: Old-Firmware Save
 

@@ -106,6 +106,8 @@ The knee is a **1-DOF joint** using **antagonistic tendon-driven actuation** wit
 | CAN communication | Working | ✅ |
 | Impedance control | Operational | ✅ |
 
+Do not start a knee with the published firmware: see [Known safety limitations](../../SAFETY_LIMITATIONS.md).
+
 ---
 
 ## 7) Future Development

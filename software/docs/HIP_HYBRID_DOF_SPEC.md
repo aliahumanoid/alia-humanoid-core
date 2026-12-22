@@ -1,5 +1,7 @@
 # HIP Hybrid DOF Specification
 
+> **Note (2026-12):** the web app named in this document was removed from the repository. Those passages are kept as a design record; to set up a joint today, see the [host guide](../host/README.md#set-up-a-joint-over-usb).
+
 **Status:** Draft Design  
 
 > **Status update (2026-10):** implemented in firmware (2026-04); tendon DOFs validated on the hip and the direct-drive
@@ -335,7 +337,7 @@ Without this, the host UI will continue rendering the wrong controls.
 
 Current UI assumes tendon workflows for every DOF in a joint panel.
 
-Examples in [scripts.js](../host/static/js/scripts.js):
+Examples in `scripts.js` (removed):
 - per-DOF `Pretension`
 - per-DOF `Release`
 - per-DOF `Recalc Offset`
@@ -485,13 +487,13 @@ This section translates the design into concrete code work. The goal is to avoid
 **Goal:** host/UI renders only meaningful controls for each DOF.
 
 **Files:**
-- [software/host/config.py](../host/config.py)
+- `software/host/config.py` (removed)
   - load and expose new per-DOF topology fields from generated config
-- [software/host/routes.py](../host/routes.py)
+- `software/host/routes.py` (removed)
   - keep API responses topology-aware where joint metadata is returned
-- [software/host/can_manager.py](../host/can_manager.py)
+- `software/host/can_manager.py` (removed)
   - ensure host does not assume tendon diagnostics exist on every DOF
-- [software/host/static/js/scripts.js](../host/static/js/scripts.js)
+- `software/host/static/js/scripts.js` (removed)
   - hide or disable `Pretension`, `Release`, `Recalc Offset`, slack/probe tools on DOF2 roll
   - keep move/hold controls available if roll supports them
 
@@ -598,7 +600,7 @@ Expected:
 Pass criteria:
 - the failure is explicit and actionable in host output
 
-#### Step B — Set reference at a known safe pose
+#### Step B — Set reference in the pose of the preset's `zero_angle_offset` (0° in the published presets)
 
 Action:
 - place `DOF2` in a mechanically known neutral/reference pose
@@ -664,7 +666,9 @@ the Jetson bench with motor power applied:
 - the host resume path required a real fix: after a previous `E-stop`, the
   controller could still announce `ready=true` before publishing
   `ESTOP_LATCHED`; the Jetson startup FSM now waits for that delayed fault and
-  sends `PRETENSION_ALL` recovery automatically before resuming motion
+  sends `PRETENSION_ALL` recovery automatically before resuming motion. **Superseded (2026-10), do not
+  use on `rev_d`:** after an e-stop, power cycle and run the startup again, see
+  [SAFETY_LIMITATIONS.md](../../SAFETY_LIMITATIONS.md)
 
 Residual issues observed on the same bench:
 

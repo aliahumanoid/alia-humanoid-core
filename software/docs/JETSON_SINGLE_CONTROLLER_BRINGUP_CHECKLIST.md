@@ -7,12 +7,14 @@ plane.
 
 Use it before attempting any 2-controller or 6-controller integrated bring-up.
 
-Primary target example:
+Which joint: read [Known safety limitations](../../SAFETY_LIMITATIONS.md) first; it decides. Today it
+rules out running a knee or the hip tendon joints in closed loop, and startup already closes the
+loop, so on those joints stop after Phase 1 (discovery).
 
-- `KNEE_RIGHT`
-
-Equivalent single-controller variants are acceptable if the bench hardware differs, as
-long as the same evidence is collected.
+The ankle is the only complete joint left for the other phases, and only after its `max_torque`
+values have been lowered, its zero has been set at the stops and it has been mapped again, as
+described on that page. In this firmware a lower limit also makes the torque change more slowly, and
+we have not tested the ankle that way: low speed, limb supported.
 
 ## Goal
 
@@ -25,6 +27,7 @@ only, without relying on USB serial as the primary debugging path.
 - Jetson host CAN path is wired and reachable
 - Mechanical setup is safe for motion at home / hold / small nudge; the limb is supported and every tendon is seated and taut
 - A physical emergency stop that cuts the motor supply is wired and tested; the host's CAN e-stop does not replace it. Read [Known safety limitations](../../SAFETY_LIMITATIONS.md) before powering the joint
+- The joint has been mapped after its last zero, and "Auto-start on boot" is off on the board
 - The operator can capture:
   - Jetson session log
   - JSONL diagnostic history
@@ -35,7 +38,7 @@ only, without relying on USB serial as the primary debugging path.
 From `software/host/jetson_controller/`:
 
 ```bash
-./run_knee_right_can_only.sh
+./run_ankle_right_can_only.sh
 ```
 
 If the bench uses another single joint:
@@ -50,9 +53,9 @@ If the bench uses another single joint:
 - `S` — startup
 - `H` or `0` — move to home target
 - `+` / `-` — nudge selected DOF
-- `E` — emergency stop
+- `E` — emergency stop (can act late or not at all: the physical stop comes first, see [Known safety limitations](../../SAFETY_LIMITATIONS.md))
 - `R` — request fault snapshot for selected joint
-- `Q` — quit
+- `Q` — quit (sends an e-stop: the limb falls, support it first)
 
 ## Checklist
 
@@ -74,7 +77,7 @@ Pass condition:
 ### Phase 2 — Startup
 
 - While startup runs, the `E` key (CAN e-stop) is not processed until startup ends: keep a hand on the physical stop
-- Press `S`
+- Press `S`: after startup the joint moves by itself to its home position
 - Wait for startup to complete
 - Confirm TUI reaches a nominal ready state
 - Confirm no blocking active faults remain after startup

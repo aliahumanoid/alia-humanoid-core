@@ -129,7 +129,7 @@ def preflight_boot(port: str, boot_wait_s: float = BOOT_WAIT_S) -> None:
     """Open a Pico CDC port long enough to trigger a reboot and wait for boot.
 
     This intentionally replicates the side effect that today happens when the
-    serial monitor or webapp serial handler opens the board USB CDC port.
+    serial monitor opens the board USB CDC port.
     """
     logger.info(f"Preflight serial open: {port} (wait {boot_wait_s:.1f}s for boot)")
     with serial.Serial(port, BAUD_RATE, timeout=READ_TIMEOUT_S) as ser:

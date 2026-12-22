@@ -35,7 +35,7 @@ make joint-config
 - After modifying `config_presets.h` (if not building firmware)
 - When adding/removing joints
 - When changing angle limits or DOF counts
-- Automatically via `make host-run` (Makefile integration)
+- Automatically via `make host-test` (Makefile integration)
 
 **See also**: `docs/JOINT_CONFIG_SYNC.md` for detailed documentation
 

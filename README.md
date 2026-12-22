@@ -73,7 +73,7 @@ The software follows an open-core boundary: this repository carries the **replic
 | Folder | Contents |
 |---|---|
 | `software/firmware/joint_controller/` | Joint-controller firmware (C++, RP2350 / Pico 2) |
-| `software/host/` | Python host: web UI, CAN tools and the Jetson multi-joint controller |
+| `software/host/` | Python host: the multi-joint controller for the terminal, CAN tools and the joint set-up guide |
 | `software/docs/` | Protocol specifications and operational guides |
 | `hardware/mechanical/` | 19 STL files (ankle, lower leg, common components), the BOM and the [mechanical release guide](hardware/mechanical/README.md) |
 | `hardware/electronics/` | Joint controller logic board (RP2350), per-joint power board, encoder hub and motor CAN/power hub: KiCad source and STEP; fabrication packages for the logic board and the two hubs |
@@ -90,8 +90,10 @@ We document **both successes and failures** transparently. Each result appears o
 Notes tied to the results below. The full list, which takes precedence over this README, is [Known safety limitations](SAFETY_LIMITATIONS.md).
 
 - After an e-stop, follow [Known safety limitations](SAFETY_LIMITATIONS.md): on `rev_d` boards, power-cycle (motor supply first, then USB) and run the startup again; never recover with `PRETENSION`
-- **Hip:** the published firmware has a known sign error in the hip's outer position loop. Do not run the hip tendon axes in closed loop with it; see [Known safety limitations](SAFETY_LIMITATIONS.md).
-- **Auto-mapping** (every tendon-driven joint, the hip included): at the end of a mapping run the joint is released and the limb can fall: support the limb at the end of the mapping and re-seat the tendons before the next startup; see [Known safety limitations](SAFETY_LIMITATIONS.md)
+- **Hip:** the published firmware has a known sign error in the hip's outer position loop. Do not start the hip tendon axes with it, startup already closes the loop; see [Known safety limitations](SAFETY_LIMITATIONS.md).
+- **Auto-mapping** (every tendon-driven joint, the hip included): at the end of a mapping run the joint is released and the limb can fall: before you start, set up a stand or a strap to catch it (do not hold it by hand), and re-seat the tendons before the next startup; see [Known safety limitations](SAFETY_LIMITATIONS.md)
+- **Knee:** do not start a knee with the published firmware, even with lower torque limits: startup already closes the loop. We are not running ours until we have tested new values. See [Known safety limitations](SAFETY_LIMITATIONS.md)
+- **Web page:** removed. If your copy still has `software/host/main.py`, do not use it: it has no login. See [Known safety limitations](SAFETY_LIMITATIONS.md)
 - UHMWPE tendons: in use at current bench loads; the configured motor torque limits have not yet been checked against the rope's breaking load ([Known safety limitations](SAFETY_LIMITATIONS.md))
 
 ### ✅ Validated On Hardware (Phase 0)
@@ -142,10 +144,11 @@ per-DOF gains/tau_ff           core1: cascade PID + safety              tendon p
 
 ## Build & Run
 
-**Host (runs without hardware):**
+**Host (the check and the tests run without hardware):**
 ```bash
 cd software/host && python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt && python main.py   # web UI on :5001
+pip install -r requirements.txt
+python -m jetson_controller.validate_config && python -m pytest -q
 ```
 
 **Firmware (PlatformIO, RP2350 Pico 2), for the published rev_d logic and power boards:**
@@ -154,7 +157,7 @@ cd software/firmware/joint_controller && pio run -e pico2_debug_rev_d
 ```
 The default environment does not define `SAFETY_BOARD_REV_D`; see [PINOUT.md](software/firmware/joint_controller/PINOUT.md).
 
-Bench bring-up: [Jetson single-controller checklist](software/docs/JETSON_SINGLE_CONTROLLER_BRINGUP_CHECKLIST.md). Minimum bench: one joint controller board, a CAN adapter, a 24 V supply and a physical emergency stop that cuts the motor supply. Read [Known safety limitations](SAFETY_LIMITATIONS.md) before powering any joint.
+Joint set-up (profile, zero, map): [text commands over USB](software/host/README.md#set-up-a-joint-over-usb). Then bench bring-up: [Jetson single-controller checklist](software/docs/JETSON_SINGLE_CONTROLLER_BRINGUP_CHECKLIST.md). Minimum bench: one joint controller board, a CAN adapter, a 24 V supply and a physical emergency stop that cuts the motor supply. Read [Known safety limitations](SAFETY_LIMITATIONS.md) before powering any joint.
 
 ---
 

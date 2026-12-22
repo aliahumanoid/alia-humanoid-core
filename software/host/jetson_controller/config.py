@@ -174,7 +174,7 @@ def load_config(yaml_path: Optional[str] = None,
         yaml_path = str(Path(__file__).parent / "config" / "controller.yaml")
     yaml_path = Path(yaml_path)
 
-    # joint_config.json lives at software/ level (same as host/config.py expects)
+    # joint_config.json lives at software/ level
     software_dir = Path(__file__).parent.parent.parent  # host/jetson_controller → host → software
     json_path = software_dir / "joint_config.json"
 

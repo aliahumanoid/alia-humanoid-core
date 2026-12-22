@@ -1,105 +1,79 @@
-# Host Application (Python/Flask)
+# Host Software (Python)
 
-Web-based control interface for the Alia humanoid joint controller system. This application provides real-time monitoring, PID tuning, auto-mapping, and multi-DOF movement control.
+Programs that run on the computer connected to the joint controllers: a terminal controller over CAN, diagnostics and firmware update tools.
 
-## Features
+There is no web page any more: we removed it in December 2026 because we no longer use it. We now set up a joint from a terminal, one step at a time, and check each step before the next. Our own bench scripts for this are not public yet. The board takes the same basic steps as text commands over USB, listed below.
 
-- **Real-time Joint Control**: Web UI for controlling multiple joints with up to 3 DOF each
-- **PID Tuning**: Live adjustment of inner and outer loop PID parameters
-- **Auto-Mapping**: Automatic calibration and linear equation generation
-- **Multi-DOF Movements**: Coordinated movements with different path types and synchronization strategies
-- **Encoder Testing**: Real-time encoder data streaming and visualization
-- **Serial Management**: Multi-device serial communication with automatic port detection
-- **Structured CAN Diagnostics**: Per-joint health, fault, event, and snapshot history persisted as JSONL
+Read [Known safety limitations](../../SAFETY_LIMITATIONS.md) before powering any joint. If this guide disagrees with that page, that page wins.
 
 ## Quick Start
 
-**Requirements**: Python 3.11+
+**Requirements**: Python 3.11+. These commands need no hardware:
 
 ```bash
 cd software/host
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python main.py
+python -m jetson_controller.validate_config
+python -m pytest -q
 ```
 
-Open browser at: `http://localhost:5001`
+## Set up a joint over USB
+
+This sets the joint profile, the zero and the map. The example is the right ankle, today the only complete joint you can take through all the steps, and only after you have lowered its `max_torque` values. Do not map or start a knee or the hip tendon joints with this firmware: [Known safety limitations](../../SAFETY_LIMITATIONS.md) says why.
+
+We checked these commands against the firmware source; we have not run this exact sequence on a joint. Go one step at a time and stop at the first answer that differs.
+
+Open a serial monitor from `software/firmware/joint_controller` with `pio device monitor -b 115200`. Every command starts with `CMD:` and ends with Enter.
+
+### With the motor supply off, board on USB only
+
+1. **Profile.** Send `CMD:GET_IDENTITY`. If `PROFILE` is not your joint, send `CMD:SET_JOINT_PROFILE:ANKLE_RIGHT`, unplug and replug the USB, and ask again.
+2. **Auto-start off.** Send `CMD:ANKLE_RIGHT:0:GET_AUTO_START`. The answer must contain `ENABLED=0`; if not, send `CMD:ANKLE_RIGHT:0:SET_AUTO_START:ENABLED=0` and ask again after a replug.
+3. **Zero.** The zero is taken at a mechanical stop, not with the foot at neutral.
+   - Hold the foot against the plantar stop and send `CMD:ANKLE_RIGHT:0:SET_ZERO_CURRENT_POS`.
+   - Hold it against the inversion stop and send `CMD:ANKLE_RIGHT:1:SET_ZERO_CURRENT_POS`.
+   - Unplug and replug the USB: until then the motor angles are not valid.
+4. **Check the zero.** Send `CMD:ANKLE_RIGHT:0:START_MEASURE`: the angle is the last number in each `EVT:ANGLE(...)` line. Move the foot by hand to the stop opposite the plantar one: it must read close to +25°, and at least +23°. Send `CMD:ANKLE_RIGHT:0:STOP_MEASURE`, then do the same with DOF 1 and the stop opposite the inversion one. If a reading is wrong or missing, do not power the joint.
+5. **Tendons.** Check that every tendon is seated and taut.
+
+### With the motor supply on
+
+Set up a stand or a strap that catches the limb, stay out of its reach, and keep the physical stop in your hand.
+
+6. **Map.** Send `CMD:ANKLE_RIGHT:ALL:START_AUTO_MAPPING`. The joint moves through its range by itself. To end it early use the physical stop; `CMD:ANKLE_RIGHT:ALL:STOP_AUTO_MAPPING` is not a safety stop. A complete run prints `RSP:AUTO_MAP_COMPLETE` and then `RSP:LINEAR_EQUATIONS_SAVED`: the board has computed the map and stored it. **The joint is then released and the limb can fall.**
+7. **Before the first startup.** Cut the motor supply, unplug the USB, and seat the tendons again.
+8. **First startup and small movements.** Follow the [single-controller checklist](../docs/JETSON_SINGLE_CONTROLLER_BRINGUP_CHECKLIST.md) with the terminal controller.
+
+After any new zero, map the joint again before a startup: the board keeps using the old map and does not notice. The full command format is in [PROTOCOL.md](../firmware/joint_controller/PROTOCOL.md).
+
+## What you cannot do without the web page
+
+- Charts of the map and of the movements, and live PID tuning with sliders. PID gains can still be read and set with text commands.
+- Fine re-mapping of a joint already in use. The firmware accepts it over CAN, but no public program drives it today.
 
 ## Joint Configuration Sync
 
-The host application automatically loads joint definitions from `software/joint_config.json`, which is generated from the firmware's `config_presets.h`. This ensures firmware and host stay synchronized.
+The terminal controller reads the joint definitions from `software/joint_config.json`, generated from the firmware's `config_presets.h`.
 
-**To update joint configurations:**
 1. Edit `software/firmware/joint_controller/include/config_presets.h`
-2. Run: `python software/scripts/extract_joint_config.py`
-3. Restart the host application
+2. Run `python software/scripts/extract_joint_config.py`
+3. Build and flash the firmware: until then the board keeps the old limits
+4. Restart the terminal controller
 
-See `software/docs/JOINT_CONFIG_SYNC.md` for details.
-
-For integrated experiments and Jetson bring-up, see
-`software/docs/CAN_DIAGNOSTICS_OPERATIONAL_GUIDE.md`.
+See [JOINT_CONFIG_SYNC.md](../docs/JOINT_CONFIG_SYNC.md) for details.
 
 ## Project Structure
 
-- `main.py` - Application entry point
-- `config.py` - Configuration (loaded from joint_config.json)
-- `routes.py` - Flask API routes
-- `diagnostic_history.py` - JSONL persistence for structured CAN diagnostics
-- `bench_diagnostics.py` - Windowed summaries for bench diagnostic JSONL histories
-- `serial_handler.py` - Serial protocol implementation
-- `serial_manager.py` - Multi-device serial management
-- `templates/` - HTML templates (Alia Joint Controller UI)
-- `static/` - JavaScript, CSS, images
-- `logs/` - Session logs (gitignored)
-- `mapping_data/` - Auto-mapping data storage (local runtime data, gitignored)
-- `can_config.json` - Saved CAN interface selection (created locally, gitignored)
-
-## Development Workflows
-
-### Using Makefile (Recommended)
-
-From `software/` directory:
-```bash
-make run MODE=host
-```
-This automatically creates venv, installs dependencies, and runs the server.
-
-### VS Code
-
-Open the repository root or `software/host/`, select the local `.venv` interpreter, and run `main.py`.
-
-### Firmware Builds (Optional)
-
-Build firmware from the same Makefile:
-```bash
-make run MODE=firmware-controller ENV=pico2_debug_rev_d
-```
-
-If PlatformIO is not in PATH, specify venv:
-```bash
-PIO=host/.venv/bin/pio make run MODE=firmware-controller ENV=pico2_debug_rev_d
-```
-
-### Flash & Monitor via VS Code
-
-Use PlatformIO extension in VS Code:
-1. Open `software/firmware/joint_controller`
-2. Use PIO toolbar to upload and monitor
-
-## Environment Variables
-
-- `FLASK_HOST` - Server host (default: `0.0.0.0`)
-- `FLASK_PORT` - Server port (default: `5001`)
-- `FLASK_DEBUG` - Debug mode (default: `False`)
-- `BAUD_RATE` - Serial baud rate (default: `115200`)
+- `jetson_controller/` - Terminal controller, CAN protocol, startup, exercises and firmware update
+- `diagnostic_history.py`, `probe_history.py` - JSONL records of diagnostics and tendon probes
+- `bench_diagnostics.py`, `probe_analysis.py` - Summaries of those records
+- `tools/` - Command-line reports built on the two modules above
+- `tests/` - Tests that run without hardware
+- `logs/` - Session logs and diagnostic histories (gitignored)
 
 ## Notes
 
-- Logs are written under `logs/` (gitignored)
-- Structured diagnostic histories are written under `logs/diagnostic_history/` (gitignored)
-- `mapping_data/` stores auto-mapping results (gitignored)
-- `can_config.json` is created after a successful CAN connection and remains local (gitignored)
-- Dev server uses `allow_unsafe_werkzeug=True` for Flask-SocketIO compatibility (local dev only)
 - On macOS with a CANable flashed to `candleLight`, the reliable host path is
   currently `interface: candle` at `500 kbps`. The repo default still points to
   `slcan`, so bench runs may require a local config override.
