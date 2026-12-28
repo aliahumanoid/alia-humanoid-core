@@ -50,13 +50,13 @@ A research project, starting with the lower body. It is not a commercial product
 
 ## Current Status (Phase 0)
 
-Last reviewed: 2026-12-10. Ankle and knee validated as single-controller baselines; hip on the bench; full right leg (hip, knee and ankle mounted together on a gantry) on the bench, tests in progress; walking shown in simulation only. [Full status →](https://aliahumanoid.com/status/)
+Last reviewed: 2026-12-28. Ankle and knee validated as single-controller baselines; hip on the bench; full right leg on the bench: hanging from a gantry, foot off the ground, hip, knee and ankle move together through a slow human walk; walking shown in simulation only. [Full status →](https://aliahumanoid.com/status/)
 
-**Not shown yet:** the three hip axes validated together; hip, knee and ankle on one host; walking on hardware; transfer from simulation to hardware, which first needs a foot sole, power boards at scale and batteries; a high-current stress test of the power board.
+**Not shown yet:** the three hip axes validated together; walking on hardware; transfer from simulation to hardware, which first needs a foot sole, power boards at scale and batteries; a high-current stress test of the power board.
 
-**Next, in order, no dates:** the right leg, filmed moving through a slow walk on the gantry; then the left side. Hardware files open in validation-gated steps; see [License](#license).
+**Next, in order, no dates:** the left side. Hardware files open in validation-gated steps; see [License](#license).
 
-**Newest entry:** [Joint Design Log #003, the hip](https://aliahumanoid.com/updates/2026/11/joint-design-log-003-hip/) (9 November 2026). All dated entries: [aliahumanoid.com/updates](https://aliahumanoid.com/updates/).
+**Newest video, 28 December 2026:** the right leg, hanging from a stand with the foot off the ground, moves hip, knee and ankle together through a slow human walk (average of 15 people at 1 km/h, at the recorded pace) — [entry](https://aliahumanoid.com/updates/2026/12/right-leg-slow-walk-hanging/) · [YouTube](https://youtu.be/3JTPcOHOKEY) · [X post](https://x.com/AliaHumanoid/status/2137564261463310434). All dated entries: [aliahumanoid.com/updates](https://aliahumanoid.com/updates/).
 
 ---
 
@@ -112,7 +112,7 @@ Notes tied to the results below. The full list, which takes precedence over this
 - **Direct-drive axial roll** (August 2026), on a separate single-motor bench, free shaft (`HIP_ROLL_BENCH_*` profiles): reference persistence across power cycles, sweeps, a segment of the simulated walking trajectory tracked on hardware at about 0.3° rms with the motor's internal position loop, after timing and learned corrections — [entry](https://aliahumanoid.com/updates/2026/08/hip-roll-own-bench/)
 - **All three axes on one controller**, hanging free (31 October 2026, Joint Design Log #003): one cycle of our simulated walk replayed as a fixed trajectory (no policy runs on the hardware) at half speed on all three axes, 10 cycles (about 0.25° rms on flexion, 0.1° on the roll), then a synthetic gait-like cycle at full speed on the two tendon axes with the roll held still (about 0.6° rms on flexion, 0.15° on abduction); the joint was stopped twice that day without our asking — [entry](https://aliahumanoid.com/updates/2026/11/joint-design-log-003-hip/) · [YouTube](https://youtu.be/a9sh70xy4z0) · [X post](https://x.com/AliaHumanoid/status/2119707647737819585)
 
-**Full right leg:** hip, knee and ankle mounted together on a gantry; bench tests in progress, no results published yet.
+**Full right leg:** hip, knee and ankle mounted together on a gantry; first video published: a slow human walk, hanging, foot off the ground — [entry](https://aliahumanoid.com/updates/2026/12/right-leg-slow-walk-hanging/) · [YouTube](https://youtu.be/3JTPcOHOKEY) · [X post](https://x.com/AliaHumanoid/status/2137564261463310434)
 
 ### ⬚ Simulation Only (Not Hardware)
 
